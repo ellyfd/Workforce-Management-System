@@ -53,8 +53,10 @@ git add -A && git commit -m "還原 XXX 功能"
 
 ## 🔄 DPC 同步
 
-- `.github/workflows/sync-dpc.yml`：每 10 分鐘把 Base44 的 DPC 假同步成 `public/dpc.json` 並 push 到 `main`（→ 觸發重新部署）。
-- Cron（`wrangler.toml [triggers]`）每天台北 08:00 把 DPC 灌進 D1。
+- **唯一運作中的同步**：Worker 的 Cron（`wrangler.toml [triggers]`）每天台北 08:00 把 Base44 的 DPC 人員與休假灌進 D1；也可在「DPC 同步」頁按「立即同步」（`/api/sync`）。
+- **認證**：Cloudflare Secret `BASE44_API_KEY` 放的是 Base44 **個人存取權杖（PAT）**，以 `Authorization: Bearer` 傳送。舊的帳號 API 金鑰（`api_key` 標頭）已被 Base44 停用，會回 403。
+  - 權杖在 Base44 的 Workspace settings 建立（不是 app 裡的 Secrets），須屬於「3F休假登記」所在的工作區，唯讀即可。
+- **GitHub 排程已停用（2026-12-30）**：`.github/workflows/sync-dpc.yml` 原本每 10 分鐘更新 `public/dpc.json`。該檔只在 D1 沒有 DPC 部門時才當備援，內容停在 2026-11-01。要恢復，先把 GitHub Actions Secret `BASE44_API_KEY` 換成 PAT，再到 Actions 頁重新啟用。
 
 ---
 
