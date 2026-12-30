@@ -1,7 +1,7 @@
 // 從 Base44 讀取 DPC（3D team）的休假，產生 dpc.json 供開發處檢視頁合併顯示。
 //
 // 在 GitHub Actions 排程裡執行；需要環境變數：
-//   BASE44_API_KEY  （必填，放在 GitHub Actions Secret，切勿寫進程式）
+//   BASE44_API_KEY  （必填，Base44 個人存取權杖 PAT；放在 GitHub Actions Secret，切勿寫進程式）
 //   BASE44_API_URL  （選填，預設見下）
 //   BASE44_APP_ID   （選填）
 //   DPC_DEPT_NAME   （選填，Base44 裡 DPC 部門的名稱，預設 'DPC'）
@@ -32,7 +32,7 @@ async function api(entity, q) {
   if (q) url.searchParams.set('q', JSON.stringify(q));
   url.searchParams.set('limit', '10000');
   const res = await fetch(url, {
-    headers: { api_key: API_KEY, 'X-App-Id': APP_ID },
+    headers: { Authorization: `Bearer ${API_KEY}`, 'X-App-Id': APP_ID },
   });
   if (!res.ok) {
     throw new Error(`讀取 ${entity} 失敗：HTTP ${res.status} ${await res.text()}`);

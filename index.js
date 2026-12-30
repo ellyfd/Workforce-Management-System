@@ -639,7 +639,7 @@ async function base44(env, entity, q) {
   if (q) url.searchParams.set('q', JSON.stringify(q));
   url.searchParams.set('limit', '10000');
   const res = await fetch(url, {
-    headers: { api_key: env.BASE44_API_KEY, 'X-App-Id': env.BASE44_APP_ID || '693bb4665c3a400767c8f9d9' },
+    headers: { Authorization: `Bearer ${env.BASE44_API_KEY}`, 'X-App-Id': env.BASE44_APP_ID || '693bb4665c3a400767c8f9d9' },
   });
   if (!res.ok) throw new Error(`Base44 ${entity} HTTP ${res.status}: ${await res.text()}`);
   return res.json();

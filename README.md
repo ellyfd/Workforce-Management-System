@@ -194,7 +194,7 @@
 ### 三行指令上線
 
 ```sh
-npx wrangler secret put BASE44_API_KEY   # 讀 Base44 用（機密）
+npx wrangler secret put BASE44_API_KEY   # 讀 Base44 用的個人存取權杖 PAT（機密；舊的帳號 API 金鑰已停用）
 npx wrangler secret put SYNC_SECRET      # 手動同步通關密語（機密，自己取）
 npx wrangler deploy                      # 部署，Cron 一併生效
 ```
